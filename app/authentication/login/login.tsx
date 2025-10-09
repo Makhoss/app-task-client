@@ -6,7 +6,6 @@ import { useNavigate } from "react-router";
 import { AuthInfo } from "../components/authInfo";
 import { useState } from "react";
 import { baseUrl, userLoggedKey } from "~/utils/constante";
-import type { UserLogged } from "~/types";
 
 export const Login = () => {
   const navigate = useNavigate();
@@ -21,8 +20,8 @@ export const Login = () => {
       body: JSON.stringify({ email, password }),
     })
       .then((response) => response.json())   
-      .then(({user}) => {
-        localStorage.setItem(userLoggedKey, JSON.stringify (user ) )
+      .then(({token}) => {
+       localStorage.setItem(userLoggedKey, JSON.stringify (token ) )
        navigate("/dashboard");  
       })
       .catch((error) => {
