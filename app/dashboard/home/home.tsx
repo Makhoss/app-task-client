@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { AddTask } from "../components/addTask";
 import { DisplayTask } from "../components/displayTasks";
 import type { UserLogged } from "~/types";
-import { baseUrl, userLoggedKey } from "~/utils/constante";
+import { baseUrl } from "~/utils/constante";
 import { getTokenFromStorage } from "~/utils/getUserLogged";
 
 export const Home = () => {
@@ -13,7 +13,6 @@ export const Home = () => {
     setTasksVisibility(!tasksVisibility)
   }
   const getUserConnected = ()=>{
-    let userConnected = null
     fetch(`${baseUrl}/users/me`,{
       headers: { "Content-type": "application/json",
         "Authorization": `Bearer ${getTokenFromStorage()}` 
@@ -21,16 +20,14 @@ export const Home = () => {
       
      })
         .then(response => response.json())
-        .then(user => userConnected= user)
+        .then(data => setUser(data.user))
         .catch((error) => {
         console.error("Échec du chargement du profil utilisateur", error);
       });
-    return userConnected
   }
 
   useEffect(()=>{
-    const userLogged:UserLogged|null = getUserConnected()
-    setUser(userLogged)
+     getUserConnected()
   }, [user])
   return (
     <>

@@ -1,24 +1,23 @@
 import type { TaskParams } from "~/types";
 import { baseUrl } from "~/utils/constante";
+import { getTokenFromStorage } from "~/utils/getUserLogged";
 
-export const  TaskItem = ({task} : {task:TaskParams}) =>  {
-
-
+export const TaskItem = ({ task }: { task: TaskParams }) => {
   const handleStart = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
-       fetch(`${baseUrl}/tasks/starting/${task.id}`, {
-         method: "PATCH",
-         headers: { "Content-type": "application/json" },
-       })
-         .then((response) => response.json())   
-         .then(({task}) => {
-        console.log(task)
-        
-        })
-         .catch((error) => {
-           console.error("Échec de la connexion:", error);
-         });
-     };
+    fetch(`${baseUrl}/tasks/starting/${task.id}`, {
+      method: "PATCH",
+      headers: {
+        "Content-type": "application/json",
+        Authorization: `Bearer ${getTokenFromStorage()}`,
+      },
+    })
+      .then((response) => response.json())
+      .then(({ task }) => {})
+      .catch((error) => {
+        console.error("Échec de la connexion:", error);
+      });
+  };
 
   const handleDelete = () => {
     alert("Tâche supprimée !");
@@ -31,14 +30,10 @@ export const  TaskItem = ({task} : {task:TaskParams}) =>  {
   return (
     <div className="max-w-md bg-white shadow-md rounded-2xl p-4 border">
       <h3 className="text-lg font-bold mb-1">📌 {task.title}</h3>
-      <p className="text-gray-600 mb-2">
-        {task.description}
-      </p>
+      <p className="text-gray-600 mb-2">{task.description}</p>
       <p className="text-sm mb-3">
         <span className="font-semibold">Status :</span>{" "}
-        <span>
-          {task.status}
-        </span>
+        <span>{task.status}</span>
       </p>
 
       <div className="flex gap-3">
@@ -63,4 +58,4 @@ export const  TaskItem = ({task} : {task:TaskParams}) =>  {
       </div>
     </div>
   );
-}
+};
